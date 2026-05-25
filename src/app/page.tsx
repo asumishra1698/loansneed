@@ -1,65 +1,89 @@
-import Image from "next/image";
+import HomeBanner from "@/components/Banner";
+import TestimonialsSlider from "@/components/TestimonialsSlider";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col min-h-screen font-sans dark:bg-black">
+      <HomeBanner
+        title="Reliable Loan Services Offering Fast, Flexible, and Transparent Solutions"
+        features={["Feature 1", "Feature 2"]}
+        bgImage="/banner4.jpg"
+        formTitle="Custom Form Title"
+      />
+      {/* About Us Section */}
+      <section className="py-8 px-4 md:px-20">
+        <h2 className="text-3xl font-bold mb-4 text-green-700">About Us</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+          <div>
+            <p className="text-gray-700 text-lg mb-2 text-justify">
+              At Loansneed, we are committed to providing fast, flexible, and transparent loan solutions tailored to your needs. With years of experience in the financial sector, our team ensures a seamless and trustworthy process for every customer. Whether you are looking for personal, business, or specialized loans, we guide you every step of the way.
+            </p>
+            <p className="text-gray-700 text-lg text-justify">
+              Our mission is to empower individuals and businesses by making finance accessible and hassle-free. We pride ourselves on our customer-centric approach, competitive rates, and a wide network of partners. Discover how Loansneed can help you achieve your financial goals today.
+            </p>
+          </div>
+          <div className="flex flex-col md:flex-row gap-4 w-full">
+            <div className="flex-1 flex flex-col gap-4">
+              <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=600&q=80" alt="Loansneed Team" className="rounded-xl shadow-lg object-cover w-full h-48 md:h-64 transition-transform duration-300 hover:scale-105" />
+            </div>
+            <div className="flex-1 flex flex-col gap-4 justify-end">
+              <img src="https://images.unsplash.com/photo-1515168833906-d2a3b82b1a48?auto=format&fit=crop&w=600&q=80" alt="Customer Service" className="rounded-xl shadow-lg object-cover w-full h-48 md:h-64 transition-transform duration-300 hover:scale-105" />
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+
+      {/* Services Grid Section */}
+      <section className="py-12 px-4 md:px-20">
+        <h2 className="text-4xl font-bold text-center text-green-900 mb-2">We make financing Easier, Simpler & Faster</h2>
+        <p className="text-center text-gray-500 text-lg mb-10">Provide financial solution that match your needs and help you build a better future.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+          {/* Service Card 1 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/instant_personal_loans.webp" alt="Instant Personal Loans" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Instant Personal Loans</div>
+          </div>
+          {/* Service Card 2 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/two_wheeler_loans.webp" alt="Two-Wheeler Loans" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Two-Wheeler Loans</div>
+          </div>
+          {/* Service Card 3 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/unsecured_business_loans.webp" alt="Unsecured Business Loans" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Unsecured Business Loans</div>
+          </div>
+          {/* Service Card 4 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/loan_against_property.webp" alt="Loan Against Property" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Loan Against Property</div>
+          </div>
+          {/* Service Card 5 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/used_car_loans.webp" alt="Used Car Loans" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Used Car Loans</div>
+          </div>
+          {/* Service Card 6 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/home_loans.webp" alt="Home Loans" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Home Loans</div>
+          </div>
+          {/* Service Card 7 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/insurance.webp" alt="Insurance" width={100} height={100} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">Insurance</div>
+          </div>
+          {/* Service Card 8 */}
+          <div className="bg-green-50 rounded-lg flex flex-col items-center justify-center py-0 px-4 shadow-sm hover:shadow-lg transition-shadow">
+            <img src="services/NCl_logo.svg" alt="New Car Loan" width={75} height={75} />
+            <div className="font-bold text-green-900 mt-4 mb-1 text-center">New Car Loan</div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Testimonials Section (Slider) */}
+      <TestimonialsSlider />
     </div>
   );
 }
